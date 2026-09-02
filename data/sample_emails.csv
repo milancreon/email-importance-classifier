@@ -1,11 +1,17 @@
-subject,preview
-Assignment deadline reminder,Project 2 is due Sunday at 11:59 PM.
-Internship interview invitation,Please select an available interview time by Friday.
-Security alert,A new device signed in to your account.
-Tuition payment confirmation,Your tuition payment has been received.
-Professor announcement,Please complete the required course survey by Thursday.
-Weekend sale,Save 25 percent on selected items today.
-Weekly newsletter,Read this week's product and technology news.
-New product arrivals,Explore our newest accessories collection.
-Campus events this week,See upcoming club meetings and activities.
-Daily news digest,Your selected news stories are ready.
+subject,preview,label
+Assignment deadline reminder,Project 2 is due Sunday at 11:59 PM.,Important
+Internship interview invitation,Please select an available interview time by Friday.,Important
+Security alert,A new device signed in to your account.,Important
+Tuition payment confirmation,Your tuition payment has been received.,Important
+Professor announcement,Please complete the required course survey by Thursday.,Important
+Course registration hold,Action required: submit your immunization records.,Important
+Exam schedule update,Your midterm exam begins at 9:00 AM on Monday.,Important
+Scholarship application,The application deadline is tomorrow at 5:00 PM.,Important
+Weekend sale,Save 25 percent on selected items today.,Not Important
+Weekly newsletter,Read this week's product and technology news.,Not Important
+New product arrivals,Explore our newest accessories collection.,Not Important
+Campus events this week,See upcoming club meetings and activities.,Not Important
+Daily news digest,Your selected news stories are ready.,Not Important
+Flash sale ends tonight,Shop limited-time deals before midnight.,Not Important
+Streaming recommendations,Here are shows you may want to watch.,Not Important
+Social media update,See recent activity from people you follow.,Not Important

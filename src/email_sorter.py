@@ -1,4 +1,5 @@
 import csv
+from pathlib import Path
 
 
 def classify_email(subject, preview):
@@ -24,7 +25,10 @@ def classify_email(subject, preview):
     return "Not Important"
 
 
-with open("data/sample_emails.csv", mode="r", newline="", encoding="utf-8") as file:
+project_folder = Path(__file__).resolve().parent.parent
+csv_file = project_folder / "data" / "sample_emails.csv"
+
+with open(csv_file, mode="r", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
 
     for row in reader:
