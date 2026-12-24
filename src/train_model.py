@@ -2,6 +2,8 @@ import pandas as pd
 from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
 from sklearn.pipeline import Pipeline
 
 
@@ -17,7 +19,36 @@ model = Pipeline([
     ("classifier", MultinomialNB())
 ])
 
-model.fit(df["email_text"], df["label"])
+X_train, X_test, y_train, y_test = train_test_split(
+    df["email_text"],
+    df["label"],
+    test_size=0.25,
+    random_state=42,
+    stratify=df["label"]
+)
+
+model.fit(X_train, y_train)
+
+test_predictions = model.predict(X_test)
+
+evaluation_results = pd.DataFrame({
+    "email_text": X_test,
+    "actual_label": y_test,
+    "predicted_label": test_predictions
+})
+
+print("\nUnseen-email results:")
+print(evaluation_results.to_string(index=False))
+
+print("\nModel evaluation on unseen emails:")
+print(
+    classification_report(
+        y_test,
+        test_predictions,
+        labels=["Important", "Not Important"],
+        zero_division=0
+    )
+)
 
 test_emails = [
     "Reminder: your internship application is due tomorrow.",
