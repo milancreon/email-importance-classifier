@@ -25,17 +25,22 @@ def classify_email(subject, preview):
     return "Not Important"
 
 
-project_folder = Path(__file__).resolve().parent.parent
-csv_file = project_folder / "data" / "sample_emails.csv"
+def main():
+    project_folder = Path(__file__).resolve().parent.parent
+    csv_file = project_folder / "data" / "sample_emails.csv"
 
-with open(csv_file, mode="r", newline="", encoding="utf-8") as file:
-    reader = csv.DictReader(file)
+    with open(csv_file, mode="r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
 
-    for row in reader:
-        subject = row["subject"]
-        preview = row["preview"]
-        prediction = classify_email(subject, preview)
+        for row in reader:
+            subject = row["subject"]
+            preview = row["preview"]
+            prediction = classify_email(subject, preview)
 
-        print(f"Subject: {subject}")
-        print(f"Prediction: {prediction}")
-        print("-" * 40)
+            print(f"Subject: {subject}")
+            print(f"Prediction: {prediction}")
+            print("-" * 40)
+
+
+if __name__ == "__main__":
+    main()
